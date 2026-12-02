@@ -1,6 +1,6 @@
 # Nutritionist Freelance Website - Nutri Bela
 
-### Status: in development
+### Status: redesign 2026 em revisão
 
 ## Overview
 

@@ -1,188 +1,482 @@
 @font-face {
-  font-family: 'handsome'; 
-  src: url('handsomeregular.ttf') format('truetype'); 
-  font-weight: normal;
-  font-style: normal;
+    font-family: "Handsome";
+    src: url("handsomeregular.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
 }
-@font-face {
-  font-family: 'LiberationsSans';
-  src: url('LiberationSans-Regular.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
+
+:root {
+    --raspberry: #b7255d;
+    --raspberry-deep: #8c1b47;
+    --blush: #f0d3db;
+    --blush-soft: #fbf0f3;
+    --peach: #f4a259;
+    --strawberry: #e8718f;
+    --ink: #3b2431;
+    --ink-soft: #6e5562;
+    --paper: #fffdfd;
+
+    --font: "Figtree", system-ui, sans-serif;
+    --hand: "Handsome", cursive;
+
+    --step--1: 0.875rem;
+    --step-0: 1.0625rem;
+    --step-1: 1.3125rem;
+    --step-2: 1.75rem;
+    --step-3: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --measure: 36rem;
 }
-@font-face {
-  font-family: 'LiberationsSans';
-  src: url('LiberationSans-Bold.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-}
+
 * {
     box-sizing: border-box;
 }
+
 ::selection {
-  color: white;
-  background: #B7255D;
-}
-body {
-    border: 0;
-    margin: 0;
-    background-color: #F7F5E6;
+    color: var(--paper);
+    background: var(--raspberry);
 }
 
-header {
-    position: fixed;
-    left: 0;
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--blush-soft);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.15;
+    margin: 0;
+}
+
+h2 {
+    font-size: var(--step-2);
+    font-weight: 800;
+    color: var(--raspberry-deep);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: var(--step-1);
+    font-weight: 700;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--raspberry);
+}
+
+:focus-visible {
+    outline: 3px solid var(--peach);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    padding: 0.5rem 1rem;
+    background: var(--paper);
+    z-index: 300;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Botões */
+.button {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    font-weight: 700;
+    color: var(--paper);
+    background: var(--raspberry);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.button:hover {
+    background: var(--raspberry-deep);
+}
+
+.button-small {
+    padding: 0.6rem 1.1rem;
+    font-size: var(--step--1);
+}
+
+.button-light {
+    color: var(--raspberry-deep);
+    background: var(--paper);
+}
+
+.button-light:hover {
+    background: var(--blush);
+}
+
+/* Cabeçalho */
+.site-header {
+    position: sticky;
     top: 0;
     z-index: 200;
     display: flex;
-    flex-direction: row;
+    align-items: center;
     justify-content: space-between;
-    width: 100%;
-    height: auto;
-    background-color: rgb(240, 211, 219);
+    gap: 1.5rem;
+    padding: 0.5rem var(--gutter);
+    background: var(--blush);
 }
-.nav-bar {
+
+.brand img {
+    width: 140px;
+}
+
+.site-nav {
     display: flex;
-    flex-direction: row;
-    padding-right: 4%;
+    gap: 1.75rem;
+    margin-left: auto;
 }
-.nav-item {
-    font-family: 'LiberationsSans';
-    color: #B7255D;
-    display: flex;
-    justify-content: center; 
-    align-items: center; 
-    padding: 16px;
+
+.site-nav a {
+    color: var(--raspberry-deep);
+    font-weight: 500;
+    text-decoration: none;
 }
-.logo {
-    font-family: 'handsome';
-    font-weight: normal;
-    font-size: xx-large;
-    top: 0;
-    left: 0;
-    color: #B7255D;
-    padding-left: 3%;
+
+.site-nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 7vw, 6rem) var(--gutter);
+}
+
+.hero h1 {
+    font-size: var(--step-3);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--raspberry-deep);
+    max-width: 14ch;
+}
+
+.hero-lede {
+    margin: 1.5rem 0 2rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 32rem;
+}
+
+.hero-meta {
+    margin-top: 1.5rem;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+}
+
+.hero-photo {
     position: relative;
-    z-index: 2;
+    margin: 0;
+    justify-self: center;
+    max-width: 24rem;
 }
-.landing-page-image {
-    z-index: 0;
+
+.photo-frame {
+    position: relative;
+}
+
+.photo-frame::before {
+    content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    background-color: rgb(240, 211, 219);
-    width: 100%;
-    height: 100%;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    background: var(--raspberry);
+    border-radius: 2rem;
+    transform: rotate(3deg);
 }
-.landing-page-image img {
-    height: inherit;
-    width: 50%;
-    object-fit: cover;
-}
-.landing-page-container {
+
+.photo-frame img {
     position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    width: 100%;
-    height: 100%;
-    margin-top: 20%;
+    border-radius: 2rem;
+    transform: rotate(-2deg);
 }
 
-.landing-page-text {
-    text-align: right;
-    padding-right: 5%;
-    padding-bottom: 16px;
-    width: 30%;
-
+.handwritten {
+    font-family: var(--hand);
+    color: var(--raspberry);
 }
-.landing-page-title {
-    width: 100%;
-    height: 80%;
-    padding-right: 0;
+
+.hero-photo figcaption {
+    position: relative;
+    margin-top: 2.25rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Para quem */
+.for-whom,
+.steps,
+.faq {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+}
+
+.fruit-list {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 3rem;
+    max-width: 60rem;
+}
+
+.fruit-list li {
+    position: relative;
+    padding-left: 2rem;
+    font-size: var(--step-1);
+    line-height: 1.4;
+}
+
+.fruit-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--raspberry);
+}
+
+.fruit-list li:nth-child(3n + 2)::before {
+    background: var(--peach);
+}
+
+.fruit-list li:nth-child(3n)::before {
+    background: var(--strawberry);
+}
+
+.for-whom-note {
+    max-width: var(--measure);
+    color: var(--ink-soft);
+}
+
+/* Sobre mim */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+    padding: clamp(3rem, 7vw, 5rem) max(var(--gutter), calc((100% - 72rem) / 2 + var(--gutter)));
+    background: var(--blush);
+}
+
+.about-photo {
     margin: 0;
 }
 
-.landing-page-description {
-    font-family: 'LiberationsSans';
-    font-weight: normal;
-    font-size: large;
-    margin-top: -2%;
-    margin-right: 3%;
+.about-photo img {
+    width: 100%;
+    border-radius: 50% 50% 1.5rem 1.5rem;
 }
 
-.landing-page-button {
-    font-family: 'LiberationsSans';
-    font-weight: normal;
-    color: white;
-    background-color: #B7255D;
-    padding: 16px;
-    width: 10rem;
-    border-radius: 6px;
-    border: 0;
-    margin-right: 7%;
+.about-text {
+    max-width: var(--measure);
 }
 
-.landing-page-button:hover {
-    background-color: #D93A73;
+.about-text p {
+    margin-top: 1rem;
 }
-#about-me {
-    font-family: 'LiberationsSans';
+
+/* Como funciona */
+.step-list {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin: 2.5rem 0 3rem;
+    padding: 0;
+}
+
+.step-list li {
+    counter-increment: step;
+}
+
+.step-list li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--hand);
+    font-size: 3.5rem;
+    line-height: 1;
+    color: var(--raspberry);
+    margin-bottom: 0.5rem;
+}
+
+.step-list p {
+    margin-top: 0.5rem;
+    color: var(--ink-soft);
+}
+
+.formats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 4rem;
+}
+
+.formats > div {
+    padding-left: 1rem;
+    border-left: 3px solid var(--peach);
+}
+
+.formats p {
+    color: var(--ink-soft);
+}
+
+/* Dúvidas */
+.faq h2 {
+    margin-bottom: 1.5rem;
+}
+
+.faq details {
+    max-width: 48rem;
+    border-bottom: 1px solid var(--blush);
+}
+
+.faq summary {
     position: relative;
-    z-index: 2;
-    margin-top: 20%;
-    padding-left: 7%;
-}
-#about-me .callout, h4 {
-    color: #B7255D;
-    font-weight:bold;
+    padding: 1.1rem 2.5rem 1.1rem 0;
+    font-size: var(--step-1);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
 }
 
-#about-me {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+.faq summary::-webkit-details-marker {
+    display: none;
 }
 
-.about-me-content {
-    text-align: justify;
+.faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 0.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: var(--raspberry);
 }
 
-.about-me-content p,h4, h2 {
-    display: flex;
-    margin: 10%;
+.faq details[open] summary::after {
+    content: "\2212";
 }
 
-.about-me-images {
-    display: flex;
-    padding-right: 10%;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    top: -13.5rem;
+.faq details p {
+    padding-bottom: 1.25rem;
+    max-width: var(--measure);
+    color: var(--ink-soft);
 }
 
-.about-me-images img {
-    display: flex;
-    width: 17rem;
-    height: auto;
-    margin: 4%;
-    border-radius: 20px;
-    opacity: 0.8;
-}
-
-.column-images {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    top: 10%;
-}
-
-footer {
-    display: flex;
-    justify-content: center;
-    font-family: 'LiberationsSans';
+/* Fechamento */
+.closing {
+    padding: clamp(3rem, 8vw, 5.5rem) var(--gutter);
     text-align: center;
-    /* padding: 20%; */
+    color: var(--paper);
+    background: var(--raspberry);
+}
+
+.closing h2 {
+    color: var(--paper);
+    font-size: var(--step-3);
+}
+
+.closing p {
+    max-width: 30rem;
+    margin: 1rem auto 2rem;
+    font-size: var(--step-1);
+}
+
+/* Rodapé */
+.site-footer {
+    padding: 2rem var(--gutter) 2.5rem;
+    text-align: center;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+}
+
+.footer-small {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+}
+
+/* Celular e tablet */
+@media (max-width: 860px) {
+    .site-nav {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+        max-width: 18rem;
+        margin-right: 1.25rem;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+        max-width: 14rem;
+    }
+
+    .fruit-list {
+        grid-template-columns: 1fr;
+    }
+
+    .step-list {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .button {
+        transition: none;
+    }
 }
