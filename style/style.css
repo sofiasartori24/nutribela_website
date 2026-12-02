@@ -459,6 +459,7 @@ a {
 
     .about-photo {
         max-width: 14rem;
+        margin-inline: auto;
     }
 
     .fruit-list {
